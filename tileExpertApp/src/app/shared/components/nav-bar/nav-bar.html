@@ -1,21 +1,22 @@
-<nav class="flex justify-between px-4 max-[920px]:p-2  w-full bg-[#0f72ca] text-white shadow-md
-select-none rounded-t items-center max-[920px]:gap-0 gap-4">
+<nav class="flex justify-between px-4 max-[921px]:p-2  w-full bg-[#0f72ca] text-white shadow-md
+select-none rounded-t items-center max-[921px]:gap-0 gap-4">
   <div class="max-[920px]:max-w-none min-[921px]:max-w-360 h-14 flex items-center w-full"
-       [class.!max-w-none]="isSearch">
+       [class.!max-w-none]="isSearch()">
 
-    <button class="hidden  ps-2 max-[920px]:block cursor-pointer mr-3 opacity-90 hover:opacity-100 transition-opacity">
+    <button class="hidden  ps-2 max-[921px]:block cursor-pointer mr-3 opacity-90 hover:opacity-100 transition-opacity">
       <img alt="menu" class="max-w-6" src="/assets/images/icons/mobile-menu.svg">
     </button>
     <div class="flex items-center shrink-0">
       <div class="flex items-center">
-        <img class="max-w-37.5 w-full object-contain" alt="logo" src="/assets/images/logo.png">
+        <img class="max-w-37.5 w-full object-contain"x alt="logo" src="/assets/images/logo.png">
       </div>
 
     </div>
-    <div class="flex items-center max-[920px]:w-full max-[920px]:justify-end"
-         [class]="isSearch ? 'w-full flex-1 gap-2 max-w-[736px]' : 'gap-4'">
-      @if (!isSearch) {
-        <div class="hidden min-[921px]:flex items-center px-6 text-sm font-medium">
+    <div class="flex items-center relative max-[921px]:w-full max-[921px]:justify-end">
+<!--      @if (!isSearch) {-->
+        <div class="hidden min-[921px]:flex items-center px-6 text-sm font-medium"
+             animate.enter="fade-in-links"
+             animate.leave="fade-out-links">
           <a href="#" class="flex items-center opacity-80 pt-3 px-4 pb-4 hover:opacity-100 transition-opacity">
             <img alt="links" src="/assets/images/icons/links.svg">
             <span class="link">Ссылки</span>
@@ -40,43 +41,49 @@ select-none rounded-t items-center max-[920px]:gap-0 gap-4">
             <span class="link">Посещения</span>
           </a>
         </div>
-      } @else {
-        <div class="flex-1 flex justify-end">
-          <tile-expert-search-dropdown animate.enter="slide-in-search"
-                                       class="max-w-176 ps-4 w-full"></tile-expert-search-dropdown>
+<!--      }-->
+      @if(isSearch()) {
+        <div class="absolute left-0 right-11 flex-1 flex justify-end">
+          <tile-expert-search-dropdown (dropDownEmitEvent)="isSearch.set($event)" animate.enter="slide-in-search" animate.leave="slide-out-search"
+                                       class=" ps-4 w-full"></tile-expert-search-dropdown>
         </div>
       }
-      <div class="flex max-[920px]:gap-1 gap-4 items-center shrink-0">
-        @if (!isSearch) {
-          <button (click)="isSearch = !isSearch"
-                  class="hidden min-[920px]:flex  cursor-pointer w-10 opacity-90 p-2 rounded-full transition-all items-center justify-center">
-            <img alt="search" src="/assets/images/icons/search.svg">
-          </button>
-        }
+      <div class="flex max-[921px]:gap-1 gap-4 items-center shrink-0">
+        <div class="w-10 max-[921px]:hidden">
+          @if (!isSearch()) {
+            <button (click)="isSearch.update(v => !v)"
+                    class="hidden min-[921px]:flex  cursor-pointer opacity-90 p-2 rounded-full transition-all items-center justify-center">
+              <img alt="search" src="/assets/images/icons/search.svg">
+            </button>
+          }
+        </div>
+
         <button class="cursor-pointer w-10 opacity-90 p-2 rounded-full transition-all flex items-center justify-center">
           <img alt="add" src="/assets/images/icons/plus.svg">
         </button>
         <button
-          class="min-[920px]:hidden cursor-pointer w-10 opacity-90 p-2 rounded-full transition-all flex items-center justify-center">
+          class="min-[921px]:hidden cursor-pointer w-10 opacity-90 p-2 rounded-full transition-all flex items-center justify-center">
           <img alt="visits" src="/assets/images/icons/visits.svg">
         </button>
-        <button
-          class="min-[920px]:hidden cursor-pointer w-10 opacity-90 p-2 rounded-full transition-all flex items-center justify-center">
+        @if (!isSearch()) {
+        <button (click)="openMobileSearch()"
+          class="min-[921px]:hidden cursor-pointer w-10 opacity-90 p-2 rounded-full transition-all flex items-center justify-center">
           <img alt="search" src="/assets/images/icons/search.svg">
         </button>
+        }
       </div>
     </div>
   </div>
-  <div class="flex items-center max-[920px]:space-x-0 space-x-4">
+  <div class="flex items-center max-[921px]:space-x-0 space-x-4">
     <button
-      class="cursor-pointer w-10 lg:mt-1 relative opacity-90 p-1.5 rounded-full transition-all flex items-center justify-center">
+      class="cursor-pointer w-10  lg:mt-1 relative opacity-90 p-1.5 rounded-full transition-all flex items-center justify-center">
       <img alt="notifications" src="/assets/images/icons/bell.svg">
       <span
-        class="absolute -top-1 -right-1 bg-[#e21a22] text-[10px] font-bold px-1 min-w-4 h-4 rounded-full flex items-center justify-center border border-[#0f72ca] max-[920px]:hidden">
+        class="absolute -top-1 -right-1 bg-[#e21a22] text-[10px] font-bold px-1 min-w-4 h-4 rounded-full flex items-center justify-center border border-[#0f72ca] max-[921px]:hidden">
           32
       </span>
     </button>
-    <button class="flex w-10 items-center focus:outline-none max-[920px]:hidden">
+    <button class="flex w-10 items-center focus:outline-none max-[921px]:hidden">
       <img
         src="/assets/images/avatar.png"
         alt="User avatar"

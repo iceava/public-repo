@@ -1,89 +1,120 @@
-<div class="w-full max-w-360 mx-auto relative">
-  <div class="w-full bg-white border-2 border-[#1074CC] rounded-md shadow-sm">
+<div class="w-full max-w-360 mx-auto min-[921px]:relative">
+
+  <div class="w-full bg-white border-2 border-[#1074CC] rounded-md shadow-sm max-[921px]:hidden">
     <div class="flex items-center p-1 h-12">
-      <input (click)="focus = true" (blur)="focus = false"
-        type="text"
-        placeholder="Поисковый запрос"
-        class="w-full bg-transparent text-gray-700 placeholder-[#9AA1A6] focus:outline-none text-sm"
+      <input (focus)="focus.set(true)"
+             type="text"
+             placeholder="Поисковый запрос"
+             class="w-full bg-transparent text-gray-700 placeholder-[#9AA1A6] focus:outline-none text-sm"
       />
     </div>
   </div>
-@if(focus) {
-  <div
-    class="w-full bg-white border-x border-b border-gray-200 absolute left-0 right-0 top-[100%] bottom-[-239px] rounded-b-md shadow-lg flex flex-col md:flex-row text-[14px] text-gray-800">
-    <div class="w-full md:w-62.5 p-4 border-b md:border-b-0 md:border-r border-gray-200 flex-shrink-0 select-none">
-      <div class="text-gray-400 text-[12px] uppercase tracking-wider mb-3">История</div>
-      <div class="space-y-2.5 font-normal">
-        <div class="cursor-pointer hover:text-[#1074CC] transition-colors">закрепить теги</div>
-        <div class="cursor-pointer hover:text-[#1074CC] transition-colors">кнопка</div>
-        <div class="cursor-pointer hover:text-[#1074CC] transition-colors">приложение</div>
-        <div class="cursor-pointer hover:text-[#1074CC] transition-colors">форма</div>
-        <div class="cursor-pointer hover:text-[#1074CC] transition-colors">текстовое поле</div>
-        <div class="text-gray-300 cursor-not-allowed">выпадающий список</div>
-      </div>
-    </div>
-    <div class="flex-1 p-5">
-      <div class="relative mt-2 mb-5">
-        <label class="absolute -top-2.5 left-3 bg-white px-1 text-[11px] text-gray-400 tracking-wide">Автор</label>
-        <div
-          class="flex items-center border border-gray-200 rounded-md h-11 px-3 focus-within:border-[#1074CC] transition-colors">
+
+  @if(focus()) {
+    <div
+      class="search-panel w-full bg-white text-gray-800 text-[14px] z-50
+           max-[921px]:fixed max-[921px]:inset-0 max-[921px]:overflow-y-auto max-[921px]:p-4 max-[921px]:flex-col
+           min-[921px]:absolute min-[921px]:left-0 min-[921px]:right-0 min-[921px]:top-[100%] min-[921px]:bottom-[-269px] min-[921px]:rounded-b-md min-[921px]:shadow-lg min-[921px]:flex min-[921px]:flex-row">
+
+      <div class="hidden max-[921px]:flex items-center w-full mb-6 gap-3">
+        <button (click)="closeMobileSearch()" class="cursor-pointer p-1 text-gray-700 hover:bg-gray-100 rounded-full flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+        </button>
+        <div class="flex-1 bg-[#F1F3F4] rounded-full flex items-center px-4 h-12">
           <input
             type="text"
-            placeholder="Имя или должность"
-            class="w-full bg-transparent focus:outline-none placeholder-gray-400 text-gray-700"
+            placeholder="Поиск"
+            class="w-full bg-transparent text-gray-700 placeholder-[#9AA1A6] focus:outline-none text-[15px]"
           />
-          <button
-            class="ml-2 w-7 h-7 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 rounded text-gray-700 font-medium text-[13px] transition-colors flex items-center justify-center cursor-pointer">
-            Я
-          </button>
         </div>
       </div>
-      <div class="flex flex-wrap gap-y-3 gap-x-6 mb-6 select-none">
-        <label class="flex items-center cursor-pointer group">
-          <input type="checkbox"
-                 class="w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
-          <span class="ml-2.5 text-gray-700 group-hover:text-black transition-colors">Я участник</span>
-        </label>
 
-        <label class="flex items-center cursor-pointer group">
-          <input type="checkbox"
-                 class="w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
-          <span class="ml-2.5 text-gray-700 group-hover:text-black transition-colors">Строгий поиск</span>
-        </label>
-
-        <label class="flex items-center cursor-pointer group">
-          <input type="checkbox"
-                 class="w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
-          <span class="ml-2.5 text-gray-700 group-hover:text-black transition-colors">В заголовках</span>
-        </label>
+      <div class="max-[921px]:hidden min-[921px]:block w-full min-[921px]:w-62.5 p-4 border-b min-[921px]:border-b-0 min-[921px]:border-r border-gray-200 flex-shrink-0 select-none">
+        <div class="text-gray-400 text-[12px] uppercase tracking-wider mb-3">История</div>
+        <div class="space-y-2.5 font-normal">
+          <div class="cursor-pointer hover:text-[#107">закрепить теги</div>
+          <div class="cursor-pointer hover:text-[#107">kнопка</div>
+          <div class="cursor-pointer hover:text-[#107">приложение</div>
+          <div class="cursor-pointer hover:text-[#107">форма</div>
+          <div class="cursor-pointer hover:text-[#107">текстовое поле</div>
+          <div class="text-gray-300 cursor-not-allowed">выпадающий список</div>
+        </div>
       </div>
-      <div class="select-none">
-        <div class="text-gray-900 font-medium mb-3">Только</div>
 
-        <div class="flex flex-wrap gap-y-3 gap-x-6">
+      <div class="flex-1 min-[921px]:p-5 max-[921px]:p-0">
+        <div class="relative mt-2 mb-6">
+          <label class="absolute -top-2.5 left-3 bg-white px-1 text-[11px] text-[#9AA1A6] tracking-wide">Автор</label>
+          <div class="flex items-center border border-gray-200 rounded-md h-12 px-3 focus-within:border-[#1074">
+            <input
+              type="text"
+              placeholder="Имя или должность"
+              class="w-full bg-transparent focus:outline-none placeholder-[#9AA1A6] text-gray-700 text-[15px]"
+            />
+            <button
+              class="ml-2 w-7 h-7 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 rounded text-gray-700 font-medium text-[13px] transition-colors flex items-center justify-center cursor-pointer">
+              Я
+            </button>
+          </div>
+        </div>
+
+        <div class="flex max-[921px]:flex-col min-[921px]:flex-wrap max-[921px]:gap-y-4 min-[921px]:gap-y-3 min-[921px]:gap-x-6 mb-6 select-none">
           <label class="flex items-center cursor-pointer group">
-            <input type="checkbox"
-                   class="w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
-            <span class="ml-2.5 text-gray-700 group-hover:text-black transition-colors">Теги</span>
+            <div class="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#F1F3F4] text-gray-400 min-[921px]:hidden">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+            </div>
+            <input type="checkbox" class="max-[921px]:hidden w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
+            <span class="ml-3 text-gray-700 max-[921px]:text-[15px] font-normal group-hover:text-bla">Я участник</span>
           </label>
 
           <label class="flex items-center cursor-pointer group">
-            <input type="checkbox"
-                   class="w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
-            <span class="ml-2.5 text-gray-700 group-hover:text-black transition-colors">Просьбы</span>
+            <div class="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#F1F3F4] text-gray-400 min-[921px]:hidden">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+            </div>
+            <input type="checkbox" class="max-[921px]:hidden w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
+            <span class="ml-3 text-gray-700 max-[921px]:text-[15px] font-normal group-hover:text-bla">В заголовках</span>
           </label>
 
           <label class="flex items-center cursor-pointer group">
-            <input type="checkbox"
-                   class="w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
-            <span class="ml-2.5 text-gray-700 group-hover:text-black transition-colors">Контакты</span>
+            <div class="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#F1F3F4] text-gray-400 min-[921px]:hidden">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+            </div>
+            <input type="checkbox" class="max-[921px]:hidden w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
+            <span class="ml-3 text-gray-700 max-[921px]:text-[15px] font-normal group-hover:text-bla">Строгий поиск</span>
           </label>
+        </div>
+
+        <div class="select-none">
+          <div class="text-gray-900 max-[921px]:text-[16px] font-medium mb-4">Только</div>
+          <div class="flex max-[921px]:flex-col min-[921px]:flex-wrap max-[921px]:gap-y-4 min-[921px]:gap-y-3 min-[921px]:gap-x-6">
+            <label class="flex items-center cursor-pointer group">
+              <div class="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#F1F3F4] text-gray-400 min-[921px]:hidden">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              </div>
+              <input type="checkbox" class="max-[921px]:hidden w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
+              <span class="ml-3 text-gray-700 max-[921px]:text-[15px] font-normal group-hover:text-blac">Теги</span>
+            </label>
+
+            <label class="flex items-center cursor-pointer group">
+              <div class="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#F1F3F4] text-gray-400 min-[921px]:hidden">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              </div>
+              <input type="checkbox" class="max-[921px]:hidden w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
+              <span class="ml-3 text-gray-700 max-[921px]:text-[15px] font-normal group-hover:text-blac">Просьбы</span>
+            </label>
+
+            <label class="flex items-center cursor-pointer group">
+              <div class="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#F1F3F4] text-gray-400 min-[921px]:hidden">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              </div>
+              <input type="checkbox" class="max-[921px]:hidden w-4 h-4 rounded border-gray-300 text-[#1074CC] focus:ring-[#1074CC] cursor-pointer" />
+              <span class="ml-3 text-gray-700 max-[921px]:text-[15px] font-normal group-hover:text-black">Контакты</span>
+            </label>
+          </div>
         </div>
       </div>
 
     </div>
-  </div>
-}
+  }
 </div>
-
-<!-- ToDo -->
